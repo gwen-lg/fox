@@ -131,7 +131,7 @@ fn main() {
                         let derived_clang = hipcc_p.parent().and_then(|bin| {
                             // bin/../llvm/bin/clang   →  /opt/rocm/llvm/bin/clang
                             // bin/../lib/llvm/bin/clang → /opt/rocm/lib/llvm/bin/clang
-                            for rel in &["../llvm/bin/clang", "../lib/llvm/bin/clang"] {
+                            for rel in &[ "../lib64/rocm/llvm/bin/clang", "../llvm/bin/clang", "../lib/llvm/bin/clang"] {
                                 let candidate = bin.join(rel);
                                 if let Ok(p) = candidate.canonicalize() {
                                     if p.exists() {
