@@ -45,6 +45,7 @@ pub struct PsResponse {
 
 #[derive(Debug, Deserialize)]
 pub struct ShowRequest {
+    #[serde(rename = "model")]
     pub name: String,
     #[serde(default)]
     pub verbose: Option<bool>,
